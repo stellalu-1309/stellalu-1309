@@ -1,19 +1,27 @@
 # Stella Lu｜AI 應用 × 企業 IT
 
+**English summary** — I turn vague requirements into tools people can actually use, review, and trace. Background: M.S. in Anatomy and Cell Biology (National Taiwan University), now an IT engineer supporting enterprise networks, servers, Microsoft 365, and security, while building with AI agents (Claude Code) under a human-in-the-loop workflow.
+
+- **Law firm case-management prototype** — turned meeting notes into a clickable prototype so the client could try every spec before development (private; demo available in interviews)
+- **Paper library** — organizes research PDFs into a searchable database where every field links back to its source page ([live demo](https://stellalu-1309.github.io/paper-library/))
+- **Work-log bookshelf** — turns operation logs into a browsable site, with automatic de-identification that blocks publishing if anything leaks ([live demo](https://stellalu-1309.github.io/bookshelf-demo/))
+
+---
+
 我把模糊的需求，做成**可以操作、可以審核、可以追溯**的工具。
 背景是神經科學研究（台大解剖所碩士），現在做企業 IT 維運，也用 AI agent（Claude Code）做開發。
 
-> 這一頁是作品集。每個作品都寫了：解決什麼痛點、系統架構、使用的技術、怎麼用 Docker 啟動，以及遇到的困難與解法。
+> 這一頁是作品集。每個作品都寫了：解決什麼痛點、系統架構、使用的技術、怎麼使用，以及遇到的困難與解法。
 
 ---
 
 ## 作品
 
-| 作品 | 一句話 | 連結 |
-|---|---|---|
-| 1. 律所案件歸檔示範站 | 開發前就讓客戶實際操作每一項規格 | 不公開，面試現場展示 |
-| 2. 文獻書房 | 論文整理工具，每個欄位都能一鍵回查原文頁碼 | [paper-library](https://github.com/stellalu-1309/paper-library) |
-| 3. 紀錄書架 | 工作紀錄做成書架網站，上傳前自動去識別化、漏遮就停止 | [bookshelf-demo](https://github.com/stellalu-1309/bookshelf-demo) |
+| 作品 | 一句話 | 線上示範 | 原始碼 |
+|---|---|---|---|
+| 1. 律所案件歸檔示範站 | 開發前就讓客戶實際操作每一項規格 | 不公開，面試現場展示 | — |
+| 2. 文獻書房 | 論文整理工具，每個欄位都能一鍵回查原文頁碼 | [打開網頁](https://stellalu-1309.github.io/paper-library/) | [paper-library](https://github.com/stellalu-1309/paper-library) |
+| 3. 紀錄書架 | 工作紀錄做成書架網站，上傳前自動去識別化、漏遮就停止 | [打開網頁](https://stellalu-1309.github.io/bookshelf-demo/) | [bookshelf-demo](https://github.com/stellalu-1309/bookshelf-demo) |
 
 ---
 
@@ -39,14 +47,7 @@ flowchart LR
 資料流：所有資料存在使用者自己的瀏覽器，不會傳到任何伺服器。每次畫面更新前，先依「目前登入的身分」判斷能看哪些案件、姓名要不要遮。
 > 這是示範用的架構。正式系統的權限一定要由伺服器判斷，資料要放在有備份、有稽核紀錄的資料庫。
 
-**技術**：HTML／CSS／JavaScript（單一檔案，沒有使用框架）、localStorage、Claude（AI 協作開發）、nginx（Docker 部署）
-
-**用 Docker 啟動**
-```bash
-docker build -t law-case-demo .
-docker run --rm -p 8080:80 law-case-demo
-# 打開 http://localhost:8080
-```
+**技術**：HTML／CSS／JavaScript（單一檔案，沒有使用框架）、localStorage、Claude（AI 協作開發）
 
 **遇到的困難與解法**
 
@@ -84,15 +85,9 @@ flowchart LR
 ```
 資料流：PDF 只在本機處理，不會上傳（也有版權考量）。整理好的資料寫進網頁裡，打開網頁時不會在背景連線；PubMed 只是連結。
 
-**技術**：Python 3（命令列工具）、pdftotext（poppler／xpdf）、NCBI E-utilities API、HTML／CSS／JavaScript（單一檔案）、localStorage、nginx（Docker 部署）
+**技術**：Python 3（命令列工具）、pdftotext（poppler／xpdf）、NCBI E-utilities API、HTML／CSS／JavaScript（單一檔案）、localStorage
 
-**用 Docker 啟動**
-```bash
-docker build -t paper-library .
-docker run --rm -p 8080:80 paper-library
-# 打開 http://localhost:8080
-```
-參考文獻擷取工具在本機直接執行：`python extract_refs.py paper.pdf`（需要先安裝 pdftotext）
+**怎麼使用**：直接打開[線上示範](https://stellalu-1309.github.io/paper-library/)；參考文獻擷取工具在本機執行 `python extract_refs.py paper.pdf`（需要先安裝 pdftotext）
 
 **遇到的困難與解法**
 
@@ -129,15 +124,9 @@ flowchart LR
 ```
 資料流：build.py 讀每份紀錄開頭的四行（客戶／主題／日期／標題）自動分類，接著照對照表換名字、用規則遮內網 IP，最後掃描「上傳前必須消失的字」和格式。對照表永遠不離開本機。
 
-**技術**：Python 3（只用標準函式庫）、正規表示式、HTML／CSS／JavaScript（單一檔案模板）、marked（Markdown 轉網頁）、DOMPurify（清除危險內容）、Docker（多階段建置：Python 產生網頁 → nginx 提供）、Claude Code（AI 協作開發）
+**技術**：Python 3（只用標準函式庫）、正規表示式、HTML／CSS／JavaScript（單一檔案模板）、marked（Markdown 轉網頁）、DOMPurify（清除危險內容）、Claude Code（AI 協作開發）
 
-**用 Docker 啟動**（示範版）
-```bash
-docker build -t bookshelf-demo .
-docker run --rm -p 8080:80 bookshelf-demo
-# 打開 http://localhost:8080
-```
-建置時會先執行 build.py。漏遮檢查沒有通過的話，建置會直接失敗，不會產生映像檔。
+**怎麼使用**：直接打開[線上示範](https://stellalu-1309.github.io/bookshelf-demo/)；在本機重新產生網頁：`python build.py`（只需要 Python 3）
 
 **遇到的困難與解法**
 
