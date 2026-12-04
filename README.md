@@ -3,7 +3,7 @@
 **English summary** — I turn vague requirements into tools people can actually use, review, and trace. Background: M.S. in Anatomy and Cell Biology (National Taiwan University), now an IT engineer supporting enterprise networks, servers, Microsoft 365, and security, while building with AI agents (Claude Code) under a human-in-the-loop workflow.
 
 - **Law firm case-management prototype** — turned meeting notes into a clickable prototype so the client could try every spec before development (private; demo available in interviews)
-- **Paper library** — organizes research PDFs into a searchable database where every field links back to its source page ([live demo](https://stellalu-1309.github.io/paper-library/))
+- **Paper library** — organizes research PDFs into a searchable database where every field links back to its source page ([live demo, fictional data](https://stellalu-1309.github.io/paper-library-demo/))
 - **Work-log bookshelf** — turns operation logs into a browsable site, with automatic de-identification that blocks publishing if anything leaks ([live demo](https://stellalu-1309.github.io/bookshelf-demo/))
 
 ---
@@ -20,7 +20,7 @@
 | 作品 | 一句話 | 線上示範 | 原始碼 |
 |---|---|---|---|
 | 1. 律所案件歸檔示範站 | 開發前就讓客戶實際操作每一項規格 | 不公開，面試現場展示 | — |
-| 2. 文獻書房 | 論文整理工具，每個欄位都能一鍵回查原文頁碼 | [打開網頁](https://stellalu-1309.github.io/paper-library/) | [paper-library](https://github.com/stellalu-1309/paper-library) |
+| 2. 文獻書房 | 論文整理工具，每個欄位都能一鍵回查原文頁碼 | [打開網頁](https://stellalu-1309.github.io/paper-library-demo/)（虛構資料） | 不公開 |
 | 3. 紀錄書架 | 工作紀錄做成書架網站，上傳前自動去識別化、漏遮就停止 | [打開網頁](https://stellalu-1309.github.io/bookshelf-demo/) | [bookshelf-demo](https://github.com/stellalu-1309/bookshelf-demo) |
 
 ---
@@ -68,7 +68,7 @@ flowchart LR
 - 寫論文或討論時要引用，又要翻半天
 - 最危險的是：分不清某個論點是論文寫的，還是自己推論的
 
-**做法**：把論文 PDF 整理成可以搜尋、比較、回查原文的資料庫。示範資料取自兩篇真實論文：20 個實驗、68 個圖、108 條參考文獻。
+**做法**：把論文 PDF 整理成可以搜尋、比較、回查原文的資料庫。線上示範用的是 5 份**虛構**論文（期刊、作者、數字都是編的），由同一條處理流程產生：程式擷取 → 原文核對 → 組成網頁。每一筆擷取都要附原文逐字引文，核對不過的直接丟掉。
 - 三條設計原則：只處理使用者上傳的 PDF；原文沒寫就留空，不讓 AI 補；查 PubMed 要交代來源
 - 最重要的設計：每個欄位都標上原文頁碼。自動擷取一定會出錯，但每一格都能一鍵回查原文
 - 筆記分成「論文說的」（必填頁碼）和「我的推論」（另外用顏色標示）
@@ -87,7 +87,7 @@ flowchart LR
 
 **技術**：Python 3（命令列工具）、pdftotext（poppler／xpdf）、NCBI E-utilities API、HTML／CSS／JavaScript（單一檔案）、localStorage
 
-**怎麼使用**：直接打開[線上示範](https://stellalu-1309.github.io/paper-library/)；參考文獻擷取工具在本機執行 `python extract_refs.py paper.pdf`（需要先安裝 pdftotext）
+**怎麼使用**：直接打開[線上示範](https://stellalu-1309.github.io/paper-library-demo/)（虛構資料，點兩下就能看，不需要安裝）
 
 **遇到的困難與解法**
 
