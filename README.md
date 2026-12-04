@@ -76,14 +76,15 @@ flowchart LR
 **系統架構**
 ```mermaid
 flowchart LR
-  PDF["論文 PDF<br/>只在本機"] --> X["extract_refs.py<br/>呼叫 pdftotext"]
-  X --> J["參考文獻與引用次數<br/>每筆帶頁碼"]
-  J -->|人工整理| H["index.html<br/>資料寫在檔案裡"]
-  NCBI["NCBI E-utilities<br/>PubMed 資料"] -->|整理時查詢一次| H
-  H --> B["瀏覽器：書架、實驗卡、比較表、圖目錄"]
+  PDF["論文 PDF<br/>只在本機"] --> S1["step1 純程式擷取<br/>每頁文字、參考文獻、圖說"]
+  NCBI["NCBI E-utilities<br/>PubMed 書目"] -->|擷取時查詢一次| S1
+  S1 --> C["填寫者（AI 或人）<br/>每筆附頁碼＋原文"]
+  C --> S2["step2 驗證器<br/>原文對不上就丟掉"]
+  S2 --> S3["step3 組成單一網頁"]
+  S3 --> B["瀏覽器：書架、實驗卡、比較表、關聯圖"]
   B <--> N[("localStorage<br/>我的筆記")]
 ```
-資料流：PDF 只在本機處理，不會上傳（也有版權考量）。整理好的資料寫進網頁裡，打開網頁時不會在背景連線；PubMed 只是連結。
+資料流：PDF 只在本機處理，不會上傳（也有版權考量）。系統本身不含 AI 呼叫，AI 只是「填寫者」之一，交出的每一筆都要經過驗證器核對。整理好的資料寫進單一網頁裡，打開網頁時不會對外連線。
 
 **技術**：Python 3（命令列工具）、pdftotext（poppler／xpdf）、NCBI E-utilities API、HTML／CSS／JavaScript（單一檔案）、localStorage
 
